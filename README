@@ -1,0 +1,18 @@
+# Start the server
+uvicorn main:app --reload
+
+# First message
+curl -X POST "http://localhost:8000/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Hello, how are you?"}'
+
+# Follow-up message (maintains context)
+curl -X POST "http://localhost:8000/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Tell me more about that"}'
+
+# Get conversation history
+curl "http://localhost:8000/history"
+
+# Reset conversation
+curl -X POST "http://localhost:8000/reset"

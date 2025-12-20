@@ -3,6 +3,11 @@ from pydantic import BaseModel
 import torch
 from transformers import pipeline
 from typing import List
+from pyngrok import ngrok
+
+# Expose the port
+public_url = ngrok.connect(8000)
+print("Public URL:", public_url)
 
 app = FastAPI()
 
